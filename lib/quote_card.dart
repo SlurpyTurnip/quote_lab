@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'quote.dart';
+import 'package:intl/intl.dart';
 
 class QuoteCard extends StatelessWidget {
   final Quote quote;
@@ -14,7 +15,8 @@ class QuoteCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: const EdgeInsets.fromLTRB(16.0, 16.0, 16.0, 0),
+      color: getCategoryColor(quote.category),
+      margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
       child: Padding(
         padding: const EdgeInsets.all(12.0),
         child: Column(
@@ -45,6 +47,11 @@ class QuoteCard extends StatelessWidget {
               label: Text(quote.category),
             ),
 
+            Text(
+              DateFormat('MMM d, yyyy').format(quote.createdAt),
+              style: TextStyle(color: Colors.grey[600], fontSize: 12),
+            ),
+
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -60,4 +67,17 @@ class QuoteCard extends StatelessWidget {
       ),
     );
   }
+
+  Color getCategoryColor(String category) {
+  switch (category.toLowerCase()) {
+    case 'inspiration':
+      return Colors.blue.withOpacity(0.2);
+    case 'humor':
+      return Colors.red.withOpacity(0.2);
+    case 'philosophical':
+      return Colors.purple.withOpacity(0.2);
+    default:
+      return Colors.grey.withOpacity(0.1);
+  }
+}
 }
